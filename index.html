@@ -27,4 +27,218 @@
     @keyframes up { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
     .hidden { display:none !important; }
     .serif { font-family:'Cormorant Garamond',Georgia,serif; }
-    .tag { font
+    .tag { font-size:10.5px; letter-spacing:3px; text-transform:uppercase; color:var(--acc); margin-bottom:8px; }
+    h1 { font-size:32px; font-weight:600; line-height:1.2; margin-bottom:14px; }
+    .line { width:44px; height:1px; background:linear-gradient(90deg,transparent,var(--acc),transparent); margin:16px auto; }
+    .f { text-align:left; margin-bottom:12px; }
+    .f label { display:block; font-size:11px; color:var(--mut); margin-bottom:4px; }
+    input, textarea, select {
+      width:100%; padding:11px 13px; border-radius:12px; border:1px solid rgba(255,255,255,0.14);
+      background:rgba(0,0,0,0.3); color:#fff; font-size:13.5px; outline:none; font-family:inherit;
+    }
+    textarea { min-height:80px; resize:vertical; }
+    option { background:#15131f; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .btn {
+      width:100%; padding:13px; border:none; border-radius:13px; background:var(--acc); color:#121016;
+      font-size:14px; font-weight:600; cursor:pointer; margin-top:8px; font-family:inherit;
+    }
+    .btn-o { background:transparent; color:var(--acc); border:1px solid var(--acc); }
+    .box {
+      margin-top:12px; padding:10px; border-radius:10px; background:rgba(0,0,0,0.4);
+      font-size:11px; color:var(--acc); word-break:break-all; text-align:left;
+    }
+    .hook { font-size:24px; font-style:italic; line-height:1.45; margin:18px 0 24px; }
+    .msg { font-size:14.5px; line-height:1.85; text-align:left; white-space:pre-wrap; font-weight:300; }
+    .sign { margin-top:22px; text-align:right; font-size:20px; font-style:italic; color:var(--acc); }
+    .photo { width:100%; max-width:230px; height:180px; object-fit:cover; border-radius:14px; margin:0 auto 18px; display:block; border:1px solid rgba(255,255,255,0.15); }
+    #ytBox { position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; }
+  </style>
+</head>
+<body class="t-gold">
+  <div id="ytBox"></div>
+
+  <div class="card" id="creatorView">
+    <div class="tag">Creator Studio</div>
+    <h1 class="serif">Design a Private Note</h1>
+
+    <div class="row">
+      <div class="f">
+        <label>Occasion</label>
+        <select id="inOcc">
+          <option>Special Message</option>
+          <option>Happy Birthday</option>
+          <option>I'm Truly Sorry</option>
+          <option>Happy Anniversary</option>
+          <option>Just For You</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>Theme</label>
+        <select id="inTheme" onchange="document.body.className='t-'+this.value">
+          <option value="gold">Obsidian Gold</option>
+          <option value="rose">Velvet Rose</option>
+          <option value="violet">Midnight Violet</option>
+          <option value="emerald">Emerald Silk</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="f"><label>Receiver Name *</label><input id="inTo" placeholder="e.g. Aisha" /></div>
+      <div class="f"><label>Your Name</label><input id="inFrom" placeholder="e.g. Rahul" /></div>
+    </div>
+
+    <div class="f"><label>Opening Line</label><input id="inHook" value="Before you read this, take a slow breath..." /></div>
+    <div class="f"><label>Your Message *</label><textarea id="inMsg" placeholder="Write something heartfelt..."></textarea></div>
+    <div class="f"><label>Photo Link (Optional)</label><input id="inPhoto" placeholder="Direct image URL" /></div>
+    <div class="f"><label>YouTube Song Link (Optional - Default Soft Piano)</label><input id="inYt" placeholder="Paste YouTube link" /></div>
+
+    <button class="btn" onclick="buildLink()">Generate Secret Link</button>
+
+    <div id="outBox" class="hidden">
+      <div class="box" id="outLink"></div>
+      <div class="row">
+        <button class="btn btn-o" onclick="copyOut()">Copy Link</button>
+        <button class="btn" onclick="previewOut()">Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="s1">
+    <div class="tag" id="s1Occ">Special Message</div>
+    <h1 class="serif">Special Message<br>to You</h1>
+    <p style="font-size:14px;color:var(--mut);margin-bottom:18px;">Prepared for <span id="s1Name" style="color:var(--acc);font-weight:600;"></span></p>
+    <div class="line"></div>
+    <button class="btn" onclick="go2()">Open Message</button>
+  </div>
+
+  <div class="card hidden" id="s2">
+    <div class="tag">Take a Moment</div>
+    <div class="hook serif" id="s2Hook"></div>
+    <button class="btn btn-o" onclick="go3()">Read Letter →</button>
+  </div>
+
+  <div class="card hidden" id="s3">
+    <div class="tag" id="s3Occ">Special Message</div>
+    <h1 class="serif" id="s3Title" style="font-size:28px;"></h1>
+    <div class="line"></div>
+    <img id="s3Photo" class="photo hidden" src="" alt="" onerror="this.classList.add('hidden')" />
+    <div class="msg" id="s3Msg"></div>
+    <div class="sign serif" id="s3From"></div>
+  </div>
+
+  <script>
+    let activeData = null, genUrl = "", audioCtx = null;
+
+    function enc(o) {
+      const b = new TextEncoder().encode(JSON.stringify(o));
+      let s = ""; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+      return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    }
+    function dec(s) {
+      try {
+        s = s.replace(/-/g,"+").replace(/_/g,"/");
+        while (s.length % 4) s += "=";
+        const bin = atob(s), b = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(b));
+      } catch(e) { return null; }
+    }
+    function ytId(u) {
+      const m = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
+    function init() {
+      const h = window.location.hash.replace(/^#/, "");
+      activeData = h ? dec(h) : null;
+      if (activeData && activeData.to && activeData.msg) {
+        document.body.className = "t-" + (activeData.theme || "gold");
+        document.getElementById("creatorView").classList.add("hidden");
+        document.getElementById("s1").classList.remove("hidden");
+        document.getElementById("s2").classList.add("hidden");
+        document.getElementById("s3").classList.add("hidden");
+        document.getElementById("s1Occ").textContent = activeData.occ || "Special Message";
+        document.getElementById("s1Name").textContent = activeData.to;
+        document.getElementById("s2Hook").textContent = "“" + (activeData.hook || "Before you read this, take a slow breath...") + "”";
+        document.getElementById("s3Occ").textContent = activeData.occ || "Special Message";
+        document.getElementById("s3Title").textContent = "Dearest " + activeData.to;
+        document.getElementById("s3Msg").textContent = activeData.msg;
+        document.getElementById("s3From").textContent = activeData.from ? "— " + activeData.from : "";
+        if (activeData.photo) {
+          const img = document.getElementById("s3Photo");
+          img.src = activeData.photo; img.classList.remove("hidden");
+        }
+      }
+    }
+
+    function buildLink() {
+      const to = document.getElementById("inTo").value.trim();
+      const msg = document.getElementById("inMsg").value.trim();
+      if (!to || !msg) return alert("Receiver Name aur Message likhein.");
+      const ytRaw = document.getElementById("inYt").value.trim();
+      const yt = ytRaw ? ytId(ytRaw) : "";
+      if (ytRaw && !yt) return alert("Valid YouTube link dalein ya khali chhod dein.");
+
+      const data = {
+        to, msg,
+        from: document.getElementById("inFrom").value.trim(),
+        occ: document.getElementById("inOcc").value,
+        theme: document.getElementById("inTheme").value,
+        hook: document.getElementById("inHook").value.trim(),
+        photo: document.getElementById("inPhoto").value.trim(),
+        yt
+      };
+      genUrl = window.location.origin + window.location.pathname + "#" + enc(data);
+      document.getElementById("outLink").textContent = genUrl;
+      document.getElementById("outBox").classList.remove("hidden");
+    }
+
+    function copyOut() {
+      navigator.clipboard.writeText(genUrl);
+      alert("Link copied!");
+    }
+    function previewOut() {
+      window.location.hash = genUrl.split("#")[1];
+      init();
+    }
+
+    function playMusic() {
+      if (activeData && activeData.yt) {
+        document.getElementById("ytBox").innerHTML =
+          `<iframe width="1" height="1" src="https://www.youtube.com/embed/${activeData.yt}?autoplay=1&loop=1&playlist=${activeData.yt}" allow="autoplay" frameborder="0"></iframe>`;
+        return;
+      }
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const n = [261.6, 329.6, 392.0, 493.8, 392.0, 329.6, 293.6, 349.2, 440.0];
+        let i = 0;
+        const play = () => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = "sine"; o.frequency.value = n[i++ % n.length];
+          g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.15);
+          g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(); o.stop(audioCtx.currentTime + 2.3);
+        };
+        play(); setInterval(play, 1350);
+      } catch(e) {}
+    }
+
+    function go2() {
+      playMusic();
+      document.getElementById("s1").classList.add("hidden");
+      document.getElementById("s2").classList.remove("hidden");
+    }
+    function go3() {
+      document.getElementById("s2").classList.add("hidden");
+      document.getElementById("s3").classList.remove("hidden");
+    }
+
+    window.addEventListener("hashchange", init);
+    init();
+  </script>
+</body>
+</html>
