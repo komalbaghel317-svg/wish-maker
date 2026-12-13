@@ -4,277 +4,101 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Special Message to You</title>
-  <!-- Instagram & WhatsApp Link Preview -->
   <meta property="og:title" content="Special Message to You ✨" />
-  <meta property="og:description" content="Someone sent you a personal note. Tap to open." />
-  <meta property="og:type" content="website" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta property="og:description" content="Someone created a private note for you. Tap to open." />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-1: #0f1018;
-      --bg-2: #1c1826;
-      --accent: #e6c280;
-      --accent-soft: rgba(230, 194, 128, 0.25);
-      --text-main: #f8f5f0;
-      --text-muted: #b8b2a6;
-      --card-bg: rgba(255, 255, 255, 0.04);
-      --card-border: rgba(255, 255, 255, 0.1);
-    }
-
-    body.theme-rose {
-      --bg-1: #23131b;
-      --bg-2: #3a1f2c;
-      --accent: #f3b6c6;
-      --accent-soft: rgba(243, 182, 198, 0.25);
-      --text-main: #fff5f8;
-      --text-muted: #d4b2bc;
-    }
-    body.theme-lavender {
-      --bg-1: #161426;
-      --bg-2: #282342;
-      --accent: #cbb7f5;
-      --accent-soft: rgba(203, 183, 245, 0.25);
-      --text-main: #f7f4ff;
-      --text-muted: #bdb5d4;
-    }
-    body.theme-peach {
-      --bg-1: #241715;
-      --bg-2: #3d2721;
-      --accent: #f5c3a6;
-      --accent-soft: rgba(245, 195, 166, 0.25);
-      --text-main: #fff7f2;
-      --text-muted: #d4bab0;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    :root { --bg1:#0b0b12; --bg2:#1d1829; --acc:#e5c384; --txt:#f7f4ee; --mut:#a8a096; }
+    body.t-rose { --bg1:#180b12; --bg2:#331726; --acc:#f4b3c2; }
+    body.t-violet { --bg1:#0e0c1d; --bg2:#221b40; --acc:#c5b3f7; }
+    body.t-emerald { --bg1:#081411; --bg2:#122e27; --acc:#9fe0c8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
     body {
-      min-height: 100vh;
-      font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at top left, var(--bg-2), var(--bg-1) 70%);
-      color: var(--text-main);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      overflow-x: hidden;
-      transition: background 0.8s ease;
+      min-height:100vh; font-family:'Plus Jakarta Sans',sans-serif; color:var(--txt);
+      background:radial-gradient(circle at top left, var(--bg2), var(--bg1) 75%);
+      display:flex; justify-content:center; align-items:center; padding:18px;
     }
-
-    .ambient-glow {
-      position: fixed;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      filter: blur(110px);
-      z-index: 0;
-      pointer-events: none;
-      animation: floatGlow 9s ease-in-out infinite alternate;
-    }
-    .glow-1 { top: -80px; left: -60px; }
-    .glow-2 { bottom: -100px; right: -60px; animation-delay: -4s; }
-
-    @keyframes floatGlow {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(30px, 25px) scale(1.15); }
-    }
-
-    canvas#fxCanvas {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
     .card {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 410px;
-      background: var(--card-bg);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--card-border);
-      border-radius: 28px;
-      padding: 34px 26px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
-      text-align: center;
-      animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      width:100%; max-width:410px; padding:30px 24px; border-radius:26px; text-align:center;
+      background:rgba(255,255,255,0.05); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.12); box-shadow:0 25px 60px rgba(0,0,0,0.5);
+      animation:up 0.6s ease both;
     }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .hidden { display: none !important; }
-
-    .serif { font-family: 'Playfair Display', serif; }
-    .subtitle {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 2.5px;
-      color: var(--accent);
-      margin-bottom: 10px;
-      opacity: 0.9;
-    }
-    h1.title {
-      font-size: 28px;
-      font-weight: 500;
-      color: var(--text-main);
-      margin-bottom: 18px;
-      line-height: 1.3;
-    }
-
-    .form-group { text-align: left; margin-bottom: 14px; }
-    label {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      letter-spacing: 0.5px;
-    }
+    @keyframes up { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+    .hidden { display:none !important; }
+    .serif { font-family:'Cormorant Garamond',Georgia,serif; }
+    .tag { font-size:10.5px; letter-spacing:3px; text-transform:uppercase; color:var(--acc); margin-bottom:8px; }
+    h1 { font-size:32px; font-weight:600; line-height:1.2; margin-bottom:14px; }
+    .line { width:44px; height:1px; background:linear-gradient(90deg,transparent,var(--acc),transparent); margin:16px auto; }
+    .f { text-align:left; margin-bottom:12px; }
+    .f label { display:block; font-size:11px; color:var(--mut); margin-bottom:4px; }
     input, textarea, select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-main);
-      font-family: 'Poppins', sans-serif;
-      font-size: 13.5px;
-      outline: none;
-      transition: border-color 0.3s, background 0.3s;
+      width:100%; padding:11px 13px; border-radius:12px; border:1px solid rgba(255,255,255,0.14);
+      background:rgba(0,0,0,0.3); color:#fff; font-size:13.5px; outline:none; font-family:inherit;
     }
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.08);
-    }
-    textarea { resize: vertical; min-height: 85px; }
-    option { background: #1a1824; color: #fff; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
+    textarea { min-height:80px; resize:vertical; }
+    option { background:#15131f; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 14px;
-      background: var(--accent);
-      color: #16141a;
-      font-family: 'Poppins', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
-      transition: transform 0.2s, opacity 0.2s;
+      width:100%; padding:13px; border:none; border-radius:13px; background:var(--acc); color:#121016;
+      font-size:14px; font-weight:600; cursor:pointer; margin-top:8px; font-family:inherit;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn.outline {
-      background: transparent;
-      border: 1px solid var(--accent);
-      color: var(--accent);
+    .btn-o { background:transparent; color:var(--acc); border:1px solid var(--acc); }
+    .box {
+      margin-top:12px; padding:10px; border-radius:10px; background:rgba(0,0,0,0.4);
+      font-size:11px; color:var(--acc); word-break:break-all; text-align:left;
     }
-
-    .link-box {
-      margin-top: 16px;
-      padding: 12px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      word-break: break-all;
-      font-size: 11.5px;
-      color: var(--accent);
-      text-align: left;
-    }
-
-    .divider {
-      width: 48px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      margin: 0 auto 20px;
-    }
-    .msg-text {
-      font-size: 15px;
-      line-height: 1.85;
-      color: var(--text-main);
-      font-weight: 300;
-      min-height: 80px;
-      white-space: pre-wrap;
-      opacity: 0.95;
-    }
-    .sender {
-      margin-top: 26px;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 16px;
-      color: var(--accent);
-      opacity: 0;
-      transition: opacity 1s ease;
-    }
-    .sender.show { opacity: 1; }
-
-    .music-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 22px;
-      padding: 6px 14px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .bars { display: flex; gap: 2px; align-items: flex-end; height: 10px; }
-    .bars span {
-      width: 2px;
-      background: var(--accent);
-      animation: eq 1s ease-in-out infinite alternate;
-    }
-    .bars span:nth-child(2) { animation-delay: 0.3s; }
-    .bars span:nth-child(3) { animation-delay: 0.6s; }
-    @keyframes eq { from { height: 3px; } to { height: 10px; } }
-
-    #ytPlayerContainer {
-      position: fixed;
-      width: 1px; height: 1px;
-      opacity: 0; pointer-events: none; overflow: hidden;
-    }
+    .hook { font-size:24px; font-style:italic; line-height:1.45; margin:18px 0 24px; }
+    .msg { font-size:14.5px; line-height:1.85; text-align:left; white-space:pre-wrap; font-weight:300; }
+    .sign { margin-top:22px; text-align:right; font-size:20px; font-style:italic; color:var(--acc); }
+    .photo { width:100%; max-width:230px; height:180px; object-fit:cover; border-radius:14px; margin:0 auto 18px; display:block; border:1px solid rgba(255,255,255,0.15); }
+    #ytBox { position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; }
   </style>
 </head>
-<body class="theme-gold">
-  <div class="ambient-glow glow-1"></div>
-  <div class="ambient-glow glow-2"></div>
-  <canvas id="fxCanvas"></canvas>
-  <div id="ytPlayerContainer"></div>
+<body class="t-gold">
+  <div id="ytBox"></div>
 
-  <!-- MODE 1: CREATOR FORM -->
-  <div class="card hidden" id="creatorMode">
-    <div class="subtitle">Personalised Digital Note</div>
-    <h1 class="title serif">Create Your Surprise</h1>
+  <!-- CREATOR STUDIO (Visible by default) -->
+  <div class="card" id="creatorView">
+    <div class="tag">Creator Studio</div>
+    <h1 class="serif">Design a Private Note</h1>
 
-    <div class="form-group">
-      <label>Occasion / Header</label>
-      <select id="occSelect">
-        <option value="A Special Note">A Special Note</option>
-        <option value="Happy Birthday">Happy Birthday</option>
-        <option value="I'm Truly Sorry">I'm Truly Sorry</option>
-        <option value="Happy Anniversary">Happy Anniversary</option>
-        <option value="Thinking of You">Thinking of You</option>
-      </select>
+    <div class="row">
+      <div class="f">
+        <label>Occasion</label>
+        <select id="inOcc">
+          <option>Special Message</option>
+          <option>Happy Birthday</option>
+          <option>I'm Truly Sorry</option>
+          <option>Happy Anniversary</option>
+          <option>Just For You</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>Theme</label>
+        <select id="inTheme" onchange="document.body.className='t-'+this.value">
+          <option value="gold">Obsidian Gold</option>
+          <option value="rose">Velvet Rose</option>
+          <option value="violet">Midnight Violet</option>
+          <option value="emerald">Emerald Silk</option>
+        </select>
+      </div>
     </div>
 
-    <div class="grid-2">
-      <div class="form-group">
-        <label>Color Theme</label>
-        <select id="themeSelect
+    <div class="row">
+      <div class="f"><label>Receiver Name *</label><input id="inTo" placeholder="e.g. Aisha" /></div>
+      <div class="f"><label>Your Name</label><input id="inFrom" placeholder="e.g. Rahul" /></div>
+    </div>
+
+    <div class="f"><label>Opening Line</label><input id="inHook" value="Before you read this, take a slow breath..." /></div>
+    <div class="f"><label>Your Message *</label><textarea id="inMsg" placeholder="Write something heartfelt..."></textarea></div>
+    <div class="f"><label>Photo Link (Optional)</label><input id="inPhoto" placeholder="Direct image URL" /></div>
+    <div class="f"><label>YouTube Song Link (Optional - Default Soft Piano)</label><input id="inYt" placeholder="Paste YouTube link" /></div>
+
+    <button class="btn" onclick="buildLink()">Generate Secret Link</button>
+
+    <div id="outBox" class="hidden">
+      <div class="box" id="outLink"></div>
+      <div class="row">
+        <button class="btn btn-o" onclick="copyOut()">Copy Link</button>
+        <button class="btn" onclick="previewOut()">Preview</button>
