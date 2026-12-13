@@ -52,7 +52,7 @@
     .msg { font-size:14.5px; line-height:1.85; text-align:left; white-space:pre-wrap; font-weight:300; }
     .sign { margin-top:22px; text-align:right; font-size:20px; font-style:italic; color:var(--acc); }
     .photo { width:100%; max-width:230px; height:180px; object-fit:cover; border-radius:14px; margin:0 auto 18px; display:block; border:1px solid rgba(255,255,255,0.15); }
-    #ytBox { position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; }
+    #ytBox { position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; overflow:hidden; }
   </style>
 </head>
 <body class="t-gold">
@@ -91,8 +91,8 @@
 
     <div class="f"><label>Opening Line</label><input id="inHook" value="Before you read this, take a slow breath..." /></div>
     <div class="f"><label>Your Message *</label><textarea id="inMsg" placeholder="Write something heartfelt..."></textarea></div>
-    <div class="f"><label>Photo Link (Optional)</label><input id="inPhoto" placeholder="Direct image URL" /></div>
-    <div class="f"><label>YouTube Song Link (Optional - Default Soft Piano)</label><input id="inYt" placeholder="Paste YouTube link" /></div>
+    <div class="f"><label>Photo Link (Optional - ImgBB / Google Drive)</label><input id="inPhoto" placeholder="Direct image or Drive link" /></div>
+    <div class="f"><label>YouTube / Shorts Link (Optional - Default Piano)</label><input id="inYt" placeholder="Paste YouTube or Shorts link" /></div>
 
     <button class="btn" onclick="buildLink()">Generate Secret Link</button>
 
@@ -123,7 +123,7 @@
     <div class="tag" id="s3Occ">Special Message</div>
     <h1 class="serif" id="s3Title" style="font-size:28px;"></h1>
     <div class="line"></div>
-    <img id="s3Photo" class="photo hidden" src="" alt="" onerror="this.classList.add('hidden')" />
+    <img id="s3Photo" class="photo hidden" referrerpolicy="no-referrer" src="" alt="" onerror="this.classList.add('hidden')" />
     <div class="msg" id="s3Msg"></div>
     <div class="sign serif" id="s3From"></div>
   </div>
@@ -145,8 +145,14 @@
         return JSON.parse(new TextDecoder().decode(b));
       } catch(e) { return null; }
     }
+    function fixImg(u) {
+      if (!u) return "";
+      const gd = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (gd) return "https://lh3.googleusercontent.com/d/" + gd[1];
+      return u;
+    }
     function ytId(u) {
-      const m = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      const m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?.*v=|shorts\/|embed\/|live\/))([a-zA-Z0-9_-]{11})/);
       return m ? m[1] : "";
     }
 
@@ -168,7 +174,8 @@
         document.getElementById("s3From").textContent = activeData.from ? "— " + activeData.from : "";
         if (activeData.photo) {
           const img = document.getElementById("s3Photo");
-          img.src = activeData.photo; img.classList.remove("hidden");
+          img.src = fixImg(activeData.photo);
+          img.classList.remove("hidden");
         }
       }
     }
@@ -179,7 +186,7 @@
       if (!to || !msg) return alert("Receiver Name aur Message likhein.");
       const ytRaw = document.getElementById("inYt").value.trim();
       const yt = ytRaw ? ytId(ytRaw) : "";
-      if (ytRaw && !yt) return alert("Valid YouTube link dalein ya khali chhod dein.");
+      if (ytRaw && !yt) return alert("Valid YouTube / Shorts link dalein ya khali chhod dein.");
 
       const data = {
         to, msg,
@@ -207,7 +214,7 @@
     function playMusic() {
       if (activeData && activeData.yt) {
         document.getElementById("ytBox").innerHTML =
-          `<iframe width="1" height="1" src="https://www.youtube.com/embed/${activeData.yt}?autoplay=1&loop=1&playlist=${activeData.yt}" allow="autoplay" frameborder="0"></iframe>`;
+          `<iframe width="200" height="200" src="https://www.youtube.com/embed/${activeData.yt}?autoplay=1&playsinline=1&loop=1&playlist=${activeData.yt}" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
         return;
       }
       try {
