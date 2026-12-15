@@ -4,84 +4,133 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Special Message to You</title>
-  <meta property="og:title" content="Special Message to You ✨" />
-  <meta property="og:description" content="Someone created a private note for you. Tap to open." />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root { --bg1:#0b0b12; --bg2:#1d1829; --acc:#e5c384; --txt:#f7f4ee; --mut:#a8a096; }
-    body.t-rose { --bg1:#180b12; --bg2:#331726; --acc:#f4b3c2; }
-    body.t-violet { --bg1:#0e0c1d; --bg2:#221b40; --acc:#c5b3f7; }
-    body.t-emerald { --bg1:#081411; --bg2:#122e27; --acc:#9fe0c8; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
-      min-height:100vh; font-family:'Plus Jakarta Sans',sans-serif; color:var(--txt);
-      background:radial-gradient(circle at top left, var(--bg2), var(--bg1) 75%);
-      display:flex; justify-content:center; align-items:center; padding:18px;
+      min-height:100vh; font-family:'Plus Jakarta Sans',sans-serif;
+      display:flex; justify-content:center; align-items:center; padding:16px;
+      background:#0e0d15; color:#fff; transition:0.4s;
     }
-    .card {
-      width:100%; max-width:410px; padding:30px 24px; border-radius:26px; text-align:center;
-      background:rgba(255,255,255,0.05); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-      border:1px solid rgba(255,255,255,0.12); box-shadow:0 25px 60px rgba(0,0,0,0.5);
-      animation:up 0.6s ease both;
-    }
-    @keyframes up { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
     .hidden { display:none !important; }
-    .serif { font-family:'Cormorant Garamond',Georgia,serif; }
-    .tag { font-size:10.5px; letter-spacing:3px; text-transform:uppercase; color:var(--acc); margin-bottom:8px; }
-    h1 { font-size:32px; font-weight:600; line-height:1.2; margin-bottom:14px; }
-    .line { width:44px; height:1px; background:linear-gradient(90deg,transparent,var(--acc),transparent); margin:16px auto; }
-    .f { text-align:left; margin-bottom:12px; }
-    .f label { display:block; font-size:11px; color:var(--mut); margin-bottom:4px; }
-    input, textarea, select {
-      width:100%; padding:11px 13px; border-radius:12px; border:1px solid rgba(255,255,255,0.14);
-      background:rgba(0,0,0,0.3); color:#fff; font-size:13.5px; outline:none; font-family:inherit;
+
+    /* Creator Form */
+    .form-card {
+      width:100%; max-width:410px; padding:26px 22px; border-radius:24px;
+      background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);
+      backdrop-filter:blur(16px);
     }
-    textarea { min-height:80px; resize:vertical; }
-    option { background:#15131f; }
+    .form-card h1 { font-family:'Cormorant Garamond',serif; font-size:28px; text-align:center; margin-bottom:16px; color:#f4c2c2; }
+    .f { margin-bottom:11px; }
+    .f label { display:block; font-size:11px; color:#b5b0be; margin-bottom:4px; }
+    input, textarea, select {
+      width:100%; padding:10px 12px; border-radius:11px; border:1px solid rgba(255,255,255,0.15);
+      background:rgba(0,0,0,0.35); color:#fff; font-size:13.5px; outline:none; font-family:inherit;
+    }
+    textarea { min-height:78px; resize:vertical; }
+    option { background:#181624; }
     .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .btn {
-      width:100%; padding:13px; border:none; border-radius:13px; background:var(--acc); color:#121016;
+      width:100%; padding:12px; border:none; border-radius:12px; background:#f497a9; color:#1c1115;
       font-size:14px; font-weight:600; cursor:pointer; margin-top:8px; font-family:inherit;
     }
-    .btn-o { background:transparent; color:var(--acc); border:1px solid var(--acc); }
-    .box {
-      margin-top:12px; padding:10px; border-radius:10px; background:rgba(0,0,0,0.4);
-      font-size:11px; color:var(--acc); word-break:break-all; text-align:left;
+    .btn-o { background:transparent; color:#f497a9; border:1px solid #f497a9; }
+    .out { margin-top:10px; padding:10px; border-radius:10px; background:rgba(0,0,0,0.45); font-size:11px; color:#f4c2c2; word-break:break-all; }
+
+    /* === TEMPLATE 1: PINK ENVELOPE (Gingham + Paper + Heart Seal) === */
+    body.t-pink {
+      background-color:#fff0f3;
+      background-image:
+        linear-gradient(90deg, rgba(255,182,193,0.35) 50%, transparent 50%),
+        linear-gradient(rgba(255,182,193,0.35) 50%, transparent 50%);
+      background-size:44px 44px;
+      color:#4a2c35;
     }
-    .hook { font-size:24px; font-style:italic; line-height:1.45; margin:18px 0 24px; }
-    .msg { font-size:14.5px; line-height:1.85; text-align:left; white-space:pre-wrap; font-weight:300; }
-    .sign { margin-top:22px; text-align:right; font-size:20px; font-style:italic; color:var(--acc); }
-    .photo { width:100%; max-width:230px; height:180px; object-fit:cover; border-radius:14px; margin:0 auto 18px; display:block; border:1px solid rgba(255,255,255,0.15); }
-    #ytBox { position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; overflow:hidden; }
+    .t-pink .paper {
+      width:100%; max-width:390px; background:#fff7f8; border:2.5px solid #2b2124;
+      border-radius:22px; padding:14px; position:relative; box-shadow:0 18px 40px rgba(180,90,110,0.2);
+      overflow:hidden;
+    }
+    .t-pink .inner {
+      border:2px dashed #f3a6b8; border-radius:14px; padding:24px 18px 95px;
+      min-height:420px; position:relative; z-index:1;
+    }
+    .t-pink .env-bottom {
+      position:absolute; left:0; right:0; bottom:0; height:86px; z-index:2;
+      background:#fff0b3; border-top:2.5px solid #2b2124;
+      clip-path:polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+    }
+    .t-pink .heart-seal {
+      position:absolute; left:50%; bottom:24px; transform:translateX(-50%); z-index:3;
+      font-size:34px; filter:drop-shadow(0 3px 4px rgba(0,0,0,0.18));
+    }
+
+    /* === TEMPLATE 2: COZY BEIGE ARCH === */
+    body.t-teddy { background:#fbf5ee; color:#5a4638; }
+    .t-teddy .paper {
+      width:100%; max-width:390px; background:#e7d5c5; border-radius:190px 190px 26px 26px;
+      padding:44px 24px 36px; min-height:450px; border:3px solid #fff;
+      box-shadow:0 18px 40px rgba(120,90,65,0.18); position:relative;
+    }
+    .t-teddy .env-bottom, .t-teddy .heart-seal { display:none; }
+
+    /* === TEMPLATE 3: OBSIDIAN GOLD === */
+    body.t-gold { background:radial-gradient(circle at top, #1f1a2e, #0a0910); color:#f7f4ee; }
+    .t-gold .paper {
+      width:100%; max-width:390px; background:rgba(255,255,255,0.05); border:1px solid rgba(232,200,139,0.35);
+      border-radius:26px; padding:30px 22px; backdrop-filter:blur(18px);
+    }
+    .t-gold .env-bottom, .t-gold .heart-seal { display:none; }
+
+    /* === CUSTOM IMAGE TEMPLATE === */
+    body.t-custom { background:#111; color:#332620; }
+    .t-custom .paper {
+      width:100%; max-width:390px; min-height:540px; border-radius:22px;
+      background-size:cover; background-position:center; padding:68px 34px 90px;
+      display:flex; flex-direction:column; justify-content:center;
+      box-shadow:0 20px 50px rgba(0,0,0,0.45);
+    }
+    .t-custom .env-bottom, .t-custom .heart-seal { display:none; }
+
+    /* Text & Photo inside Letter */
+    .hand { font-family:'Caveat',cursive; }
+    .to-title { font-size:32px; font-weight:600; text-align:center; margin-bottom:12px; }
+    .msg-text { font-size:21px; line-height:1.55; white-space:pre-wrap; text-align:left; }
+    .t-gold .msg-text { font-family:'Plus Jakarta Sans',sans-serif; font-size:14.5px; line-height:1.8; }
+    .from-sign { font-size:24px; text-align:right; margin-top:18px; font-weight:600; }
+    .polaroid {
+      width:170px; height:150px; object-fit:cover; display:block; margin:14px auto;
+      border:6px solid #fff; border-bottom:22px solid #fff; border-radius:4px;
+      box-shadow:0 8px 18px rgba(0,0,0,0.16); transform:rotate(-2deg);
+    }
+    .open-box { text-align:center; padding:40px 10px; }
+    .open-btn {
+      margin-top:20px; padding:12px 26px; border:none; border-radius:99px;
+      background:#ff8fa3; color:#fff; font-weight:600; font-size:14px; cursor:pointer;
+      box-shadow:0 6px 16px rgba(255,143,163,0.4);
+    }
+    .t-teddy .open-btn { background:#8c6d56; box-shadow:none; }
+    .t-gold .open-btn { background:#e8c88b; color:#121016; box-shadow:none; }
   </style>
 </head>
-<body class="t-gold">
-  <div id="ytBox"></div>
+<body>
+  <!-- CREATOR FORM -->
+  <div class="form-card" id="creatorView">
+    <h1>Lume Note Studio</h1>
 
-  <div class="card" id="creatorView">
-    <div class="tag">Creator Studio</div>
-    <h1 class="serif">Design a Private Note</h1>
+    <div class="f">
+      <label>Stationery Template</label>
+      <select id="inTpl">
+        <option value="pink">Pink Envelope & Heart</option>
+        <option value="teddy">Cozy Cream Arch</option>
+        <option value="gold">Obsidian Gold</option>
+        <option value="custom">Custom Template Image (URL)</option>
+      </select>
+    </div>
 
-    <div class="row">
-      <div class="f">
-        <label>Occasion</label>
-        <select id="inOcc">
-          <option>Special Message</option>
-          <option>Happy Birthday</option>
-          <option>I'm Truly Sorry</option>
-          <option>Happy Anniversary</option>
-          <option>Just For You</option>
-        </select>
-      </div>
-      <div class="f">
-        <label>Theme</label>
-        <select id="inTheme" onchange="document.body.className='t-'+this.value">
-          <option value="gold">Obsidian Gold</option>
-          <option value="rose">Velvet Rose</option>
-          <option value="violet">Midnight Violet</option>
-          <option value="emerald">Emerald Silk</option>
-        </select>
-      </div>
+    <div class="f">
+      <label>Custom Template BG Link (Sirf 'Custom' ke liye)</label>
+      <input id="inBg" placeholder="Catbox / ImgBB template image URL" />
     </div>
 
     <div class="row">
@@ -89,47 +138,49 @@
       <div class="f"><label>Your Name</label><input id="inFrom" placeholder="e.g. Rahul" /></div>
     </div>
 
-    <div class="f"><label>Opening Line</label><input id="inHook" value="Before you read this, take a slow breath..." /></div>
-    <div class="f"><label>Your Message *</label><textarea id="inMsg" placeholder="Write something heartfelt..."></textarea></div>
-    <div class="f"><label>Photo Link (Optional - ImgBB / Google Drive)</label><input id="inPhoto" placeholder="Direct image or Drive link" /></div>
-    <div class="f"><label>YouTube / Shorts Link (Optional - Default Piano)</label><input id="inYt" placeholder="Paste YouTube or Shorts link" /></div>
+    <div class="f"><label>Heartfelt Message *</label><textarea id="inMsg" placeholder="Write your message here..."></textarea></div>
+    <div class="f"><label>Memory Photo Link (Optional)</label><input id="inPhoto" placeholder="Catbox / ImgBB photo URL" /></div>
+    <div class="f"><label>Direct MP3 Song Link (Optional - Default Piano)</label><input id="inMp3" placeholder="Catbox .mp3 link" /></div>
 
-    <button class="btn" onclick="buildLink()">Generate Secret Link</button>
+    <button class="btn" onclick="makeLink()">Generate Secret Link</button>
 
     <div id="outBox" class="hidden">
-      <div class="box" id="outLink"></div>
+      <div class="out" id="outUrl"></div>
       <div class="row">
-        <button class="btn btn-o" onclick="copyOut()">Copy Link</button>
-        <button class="btn" onclick="previewOut()">Preview</button>
+        <button class="btn btn-o" onclick="copyUrl()">Copy Link</button>
+        <button class="btn" onclick="previewUrl()">Preview</button>
       </div>
     </div>
   </div>
 
-  <div class="card hidden" id="s1">
-    <div class="tag" id="s1Occ">Special Message</div>
-    <h1 class="serif">Special Message<br>to You</h1>
-    <p style="font-size:14px;color:var(--mut);margin-bottom:18px;">Prepared for <span id="s1Name" style="color:var(--acc);font-weight:600;"></span></p>
-    <div class="line"></div>
-    <button class="btn" onclick="go2()">Open Message</button>
+  <!-- RECEIVER VIEW: STEP 1 (ENVELOPE COVER) -->
+  <div class="paper hidden" id="step1">
+    <div class="inner open-box">
+      <div style="font-size:44px;margin-bottom:10px;">💌</div>
+      <div class="hand to-title">Special Note for <span id="rName1"></span></div>
+      <p style="font-size:13px;opacity:0.75;">Someone wrote something sweet for you</p>
+      <button class="open-btn" onclick="openLetter()">Tap to Open ✨</button>
+    </div>
+    <div class="env-bottom"></div>
+    <div class="heart-seal">❤️</div>
   </div>
 
-  <div class="card hidden" id="s2">
-    <div class="tag">Take a Moment</div>
-    <div class="hook serif" id="s2Hook"></div>
-    <button class="btn btn-o" onclick="go3()">Read Letter →</button>
+  <!-- RECEIVER VIEW: STEP 2 (MAIN LETTER) -->
+  <div class="paper hidden" id="step2">
+    <div class="inner">
+      <div class="hand to-title" id="rTitle"></div>
+      <img id="rPhoto" class="polaroid hidden" referrerpolicy="no-referrer" src="" alt="" onerror="this.classList.add('hidden')" />
+      <div class="hand msg-text" id="rMsg"></div>
+      <div class="hand from-sign" id="rFrom"></div>
+    </div>
+    <div class="env-bottom"></div>
+    <div class="heart-seal">❤️</div>
   </div>
 
-  <div class="card hidden" id="s3">
-    <div class="tag" id="s3Occ">Special Message</div>
-    <h1 class="serif" id="s3Title" style="font-size:28px;"></h1>
-    <div class="line"></div>
-    <img id="s3Photo" class="photo hidden" referrerpolicy="no-referrer" src="" alt="" onerror="this.classList.add('hidden')" />
-    <div class="msg" id="s3Msg"></div>
-    <div class="sign serif" id="s3From"></div>
-  </div>
+  <audio id="bgAudio" loop></audio>
 
   <script>
-    let activeData = null, genUrl = "", audioCtx = null;
+    let data = null, genLink = "";
 
     function enc(o) {
       const b = new TextEncoder().encode(JSON.stringify(o));
@@ -145,103 +196,89 @@
         return JSON.parse(new TextDecoder().decode(b));
       } catch(e) { return null; }
     }
-    function fixImg(u) {
-      if (!u) return "";
-      const gd = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (gd) return "https://lh3.googleusercontent.com/d/" + gd[1];
-      return u;
-    }
-    function ytId(u) {
-      const m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?.*v=|shorts\/|embed\/|live\/))([a-zA-Z0-9_-]{11})/);
-      return m ? m[1] : "";
-    }
 
     function init() {
       const h = window.location.hash.replace(/^#/, "");
-      activeData = h ? dec(h) : null;
-      if (activeData && activeData.to && activeData.msg) {
-        document.body.className = "t-" + (activeData.theme || "gold");
+      data = h ? dec(h) : null;
+      if (data && data.to && data.msg) {
         document.getElementById("creatorView").classList.add("hidden");
-        document.getElementById("s1").classList.remove("hidden");
-        document.getElementById("s2").classList.add("hidden");
-        document.getElementById("s3").classList.add("hidden");
-        document.getElementById("s1Occ").textContent = activeData.occ || "Special Message";
-        document.getElementById("s1Name").textContent = activeData.to;
-        document.getElementById("s2Hook").textContent = "“" + (activeData.hook || "Before you read this, take a slow breath...") + "”";
-        document.getElementById("s3Occ").textContent = activeData.occ || "Special Message";
-        document.getElementById("s3Title").textContent = "Dearest " + activeData.to;
-        document.getElementById("s3Msg").textContent = activeData.msg;
-        document.getElementById("s3From").textContent = activeData.from ? "— " + activeData.from : "";
-        if (activeData.photo) {
-          const img = document.getElementById("s3Photo");
-          img.src = fixImg(activeData.photo);
+        document.getElementById("step1").classList.remove("hidden");
+        document.getElementById("step2").classList.add("hidden");
+
+        document.body.className = "t-" + (data.tpl || "pink");
+        if (data.tpl === "custom" && data.bg) {
+          document.getElementById("step1").style.backgroundImage = `url('${data.bg}')`;
+          document.getElementById("step2").style.backgroundImage = `url('${data.bg}')`;
+        }
+
+        document.getElementById("rName1").textContent = data.to;
+        document.getElementById("rTitle").textContent = "Dearest " + data.to + " ✨";
+        document.getElementById("rMsg").textContent = data.msg;
+        document.getElementById("rFrom").textContent = data.from ? "— " + data.from : "";
+
+        if (data.photo) {
+          const img = document.getElementById("rPhoto");
+          img.src = data.photo;
           img.classList.remove("hidden");
         }
       }
     }
 
-    function buildLink() {
+    function makeLink() {
       const to = document.getElementById("inTo").value.trim();
       const msg = document.getElementById("inMsg").value.trim();
-      if (!to || !msg) return alert("Receiver Name aur Message likhein.");
-      const ytRaw = document.getElementById("inYt").value.trim();
-      const yt = ytRaw ? ytId(ytRaw) : "";
-      if (ytRaw && !yt) return alert("Valid YouTube / Shorts link dalein ya khali chhod dein.");
+      if (!to || !msg) return alert("Receiver Name aur Message zaroori hai.");
 
-      const data = {
+      const payload = {
         to, msg,
         from: document.getElementById("inFrom").value.trim(),
-        occ: document.getElementById("inOcc").value,
-        theme: document.getElementById("inTheme").value,
-        hook: document.getElementById("inHook").value.trim(),
+        tpl: document.getElementById("inTpl").value,
+        bg: document.getElementById("inBg").value.trim(),
         photo: document.getElementById("inPhoto").value.trim(),
-        yt
+        mp3: document.getElementById("inMp3").value.trim()
       };
-      genUrl = window.location.origin + window.location.pathname + "#" + enc(data);
-      document.getElementById("outLink").textContent = genUrl;
+      genLink = window.location.origin + window.location.pathname + "#" + enc(payload);
+      document.getElementById("outUrl").textContent = genLink;
       document.getElementById("outBox").classList.remove("hidden");
     }
 
-    function copyOut() {
-      navigator.clipboard.writeText(genUrl);
-      alert("Link copied!");
+    function copyUrl() {
+      navigator.clipboard.writeText(genLink);
+      alert("Secret link copied!");
     }
-    function previewOut() {
-      window.location.hash = genUrl.split("#")[1];
+    function previewUrl() {
+      window.location.hash = genLink.split("#")[1];
       init();
     }
 
-    function playMusic() {
-      if (activeData && activeData.yt) {
-        document.getElementById("ytBox").innerHTML =
-          `<iframe width="200" height="200" src="https://www.youtube.com/embed/${activeData.yt}?autoplay=1&playsinline=1&loop=1&playlist=${activeData.yt}" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
+    function playSound() {
+      if (data && data.mp3) {
+        const a = document.getElementById("bgAudio");
+        a.src = data.mp3;
+        a.play().catch(()=>{});
         return;
       }
       try {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const n = [261.6, 329.6, 392.0, 493.8, 392.0, 329.6, 293.6, 349.2, 440.0];
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const n = [261.6, 329.6, 392.0, 493.8, 392.0, 329.6, 293.6, 349.2];
         let i = 0;
-        const play = () => {
-          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        const p = () => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
           o.type = "sine"; o.frequency.value = n[i++ % n.length];
-          g.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.15);
-          g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
-          o.connect(g); g.connect(audioCtx.destination);
-          o.start(); o.stop(audioCtx.currentTime + 2.3);
+          g.gain.setValueAtTime(0.001, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.15);
+          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2.2);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(); o.stop(ctx.currentTime + 2.3);
         };
-        play(); setInterval(play, 1350);
+        p(); setInterval(p, 1350);
       } catch(e) {}
     }
 
-    function go2() {
-      playMusic();
-      document.getElementById("s1").classList.add("hidden");
-      document.getElementById("s2").classList.remove("hidden");
-    }
-    function go3() {
-      document.getElementById("s2").classList.add("hidden");
-      document.getElementById("s3").classList.remove("hidden");
+    function openLetter() {
+      playSound();
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
     }
 
     window.addEventListener("hashchange", init);
